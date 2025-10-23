@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakeMyTrip - #1 Travel Website</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js" crossorigin="anonymous"></script>
+    
+    <style>
+       
+        .background {
+            background: rgb(232, 232, 232);
+            background-repeat: no-repeat;
+            background-image: url(https://peakvisor.com/img/news/Himachal-Pradesh-Himalaya-Mulkila.jpg);
+            background-size: 100% 500px;
+            padding: 20px;
+        }
+
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            color: white;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .nav-left img {
+            height: 36px;
+            width: 113px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: white;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .login-btn {
+            background-color: #2b73f0;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #1d5ac4;
+        }
+
+       
+        .language-container {
+            position: relative;
+        }
+
+        .language-section {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .language-section img {
+            width: 18px;
+            height: 12px;
+        }
+
+        .language-section:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            color: black;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 150px;
+            z-index: 10;
+        }
+
+        .language-dropdown div {
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .language-dropdown div:hover {
+            background: #e6e6e6;
+        }
+
+        
+        .service-menu {
+            display: flex;
+            justify-content: center;
+            background: white;
+            padding: 12px 0;
+            margin: 20px auto;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 900px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .service-item img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 5px;
+        }
+
+        .service-item.active {
+            color: #0078ff;
+            font-weight: bold;
+        }
+
+        .service-item.active img {
+            filter: brightness(0) saturate(100%) invert(38%) sepia(98%) saturate(1000%) hue-rotate(185deg) brightness(100%) contrast(90%);
+        }
+
+        .service-item:hover {
+            color: #0078ff;
+        }
+    </style>
+</head>
+<body class="background">
+    
+   
+    <div class="navbar">
+        <div class="nav-left">
+            <img src="https://promos.makemytrip.com/Growth/Images/1x/mmt_dt_top_icon.png" alt="MakeMyTrip Logo">
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-item">
+                <i class="fas fa-building"></i> List Your Property
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-briefcase"></i> Introducing myBiz
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-suitcase"></i> My Trips
+            </div>
+            <div class="login-btn">
+                <i class="fas fa-user"></i> Login or Create Account
+            </div>
+            <div class="language-container">
+                <div class="language-section" onclick="toggleDropdown()">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" alt="Indian Flag">
+                    <span>IN | ENG</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="language-dropdown" id="languageDropdown">
+                    <div>IN | हिंदी</div>
+                    <div>US | English</div>
+                    <div>FR | Français</div>
+                    <div>ES | Español</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="service-menu">
+        <div class="service-item active">
+            <img src="https://img.icons8.com/ios-filled/50/0078ff/airplane-take-off.png" alt="Flights">
+            <span>Flights</span>
+        </div>
+        <div class="service-item">
+            <img src="data:image/png;base64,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" alt="Hotels">
+            <span>Hotels</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/country-house.png" alt="Homestays & Villas">
+            <span>Homestays & Villas</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/beach-umbrella.png" alt="Holiday Packages">
+            <span>Holiday Packages</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/train.png" alt="Trains">
+            <span>Trains</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/bus.png" alt="Buses">
+            <span>Buses</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/taxi.png" alt="Cabs">
+            <span>Cabs</span>
+        </div>
+        <div class="service-item">
+            <img src="https://img.icons8.com/ios/50/money.png" alt="Forex Card & Currency">
+            <span>Forex Card & Currency</span>
+        </div>
+        <div class="service-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/16681/16681389.png" alt="Travel Insurance">
+            <span>Travel Insurance</span>
+        </div>
+    </div>
+    
+           
+    <div class="flight-search-container">
+    <div class="trip-options">
+        <label><input type="radio" name="trip" checked> <strong>One Way</strong></label>
+        <label><input type="radio" name="trip"> Round Trip</label>
+        <label><input type="radio" name="trip"> Multi City</label>
+    </div>
+
+    <div class="flight-search-grid">
+        <div class="search-box highlight">
+            <span>From</span>
+            <strong>Delhi</strong>
+            <small>DEL, Delhi Airport India</small>
+        </div>
+        <div class="search-box">
+            <span>To</span>
+            <strong>Mumbai</strong>
+            <small>BOM, Chhatrapati Shivaji International</small>
+        </div>
+        <div class="search-box">
+            <span>Departure</span>
+            <strong>17 Feb'25</strong>
+            <small>Monday</small>
+        </div>
+        <div class="search-box">
+            <span>Return</span>
+            <small>Tap to add a return date for bigger discounts</small>
+        </div>
+        <div class="search-box highlight">
+            <span>Travellers & Class</span>
+            <strong>1 Traveller</strong>
+            <small>Economy/Premium Economy</small>
+        </div>
+        <div class="fare-section">
+            <label class="fare-title">Select a special fare</label>
+            <span class="extra-savings">EXTRA SAVINGS</span>
+            <div class="fare-options">
+                <label class="fare-option">
+                    <input type="radio" name="fare" checked>
+                    <span class="option-text">
+                        <strong>Regular</strong>
+                        <br>Regular fares
+                    </span>
+                </label>
+                <label class="fare-option">
+                    <input type="radio" name="fare">
+                    <span class="option-text">
+                        <strong>Student</strong>
+                        <br>Extra discounts/baggage
+                    </span>
+                </label>
+                <label class="fare-option">
+                    <input type="radio" name="fare">
+                    <span class="option-text">
+                        <strong>Senior Citizen</strong>
+                        <br>Up to ₹600 off
+                    </span>
+                </label>
+                <label class="fare-option">
+                    <input type="radio" name="fare">
+                    <span class="option-text">
+                        <strong>Armed Forces</strong>
+                        <br>Up to ₹600 off
+                    </span>
+                </label>
+                <label class="fare-option">
+                    <input type="radio" name="fare">
+                    <span class="option-text">
+                        <strong>Doctor and Nurses</strong>
+                        <br>Up to ₹600 off
+                    </span>
+                </label>
+            </div>
+        </div>
+        
+        
+        <button class="search-button">SEARCH</button>
+        
+
+    <button class="search-button">Search</button>
+
+    
+
+
+<style>
+    
+    .flight-search-container {
+        background: white;
+        border-radius: 10px;
+        padding: 40px;
+        width: 80%;
+        max-width: 1200px;
+        margin: 20px auto;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        min-height: 230px;
+    }
+
+    .trip-options {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .trip-options label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .trip-options input {
+        accent-color: #0078ff;
+    }
+
+    .flight-search-grid {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        max-width: 900px;
+        margin: 20px auto;
+    }
+
+    .search-box {
+        flex: 5;
+        min-width: 1OOPX;
+        max-width: 150PX;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .search-box span {
+        font-size: 15px;
+        color: gray;
+    }
+
+    .search-box strong {
+        font-size: 20px;
+        margin-top: 5px;
+    }
+
+    .search-box small {
+        font-size: 15px;
+        color: gray;
+    }
+
+    .highlight {
+        background: #e6f2ff;
+        border-left: 4px solid #0078ff;
+    }
+
+    .fare-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+    
+    .fare-title {
+        font-weight: bold;
+        font-size: 16px;
+    }
+    
+    .extra-savings {
+        background-color: #2AB784; /* Green */
+        color: white;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 14px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+    
+    .fare-options {
+        display: flex;
+        gap: 10px; 
+    }
+    
+    
+    .fare-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 30px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+    }
+    
+    .fare-option input {
+        accent-color: #007bff;
+    }
+    
+    .option-text {
+        font-size: 10px;
+        color: #333;
+    }
+    .search-button {
+        background: linear-gradient(to right, #007bff, #3399ff);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        text-transform: uppercase;
+        padding: 15px 70px;
+        border: none;
+        border-radius: 30px;
+        position: absolute;
+        bottom: 115px; 
+        left: 50%;
+        transform: translateX(-50%);
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+
+    
+</style>
+
+
+    <script>
+        function toggleDropdown() {
+            let dropdown = document.getElementById('languageDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.language-container')) {
+                document.getElementById('languageDropdown').style.display = 'none';
+            }
+        });
+        
+        
+        
+        
+    </script>
+    
+
+</body>
+</html>
